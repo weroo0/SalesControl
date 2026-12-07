@@ -8,7 +8,10 @@ import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   const configService = app.get(ConfigService);
-  const port = configService.getOrThrow<number>('PORT');
+  const port = Number(configService.getOrThrow<string>('PORT'));
+  if (!Number.isInteger(port) || port <= 0) {
+    throw new Error('La variable PORT no contiene un puerto válido');
+  }
   const nodeEnv = configService.get<string>('NODE_ENV', 'development');
   const corsOrigins = configService
     .get<string>('CORS_ORIGINS', '')
