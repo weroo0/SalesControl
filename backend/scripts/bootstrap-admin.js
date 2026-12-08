@@ -1,9 +1,9 @@
 import { createInterface } from 'node:readline/promises';
 import { stdin, stdout } from 'node:process';
-import { PrismaClient } from '../generated/prisma/client.js';
+import { PrismaClient } from '../dist/generated/prisma/client.js';
+import { Role } from '../dist/generated/prisma/enums.js';
 import { PrismaPg } from '@prisma/adapter-pg';
 import * as argon2 from 'argon2';
-import { Role } from '../generated/prisma/enums.js';
 
 const DATABASE_URL = process.env.DATABASE_URL;
 
