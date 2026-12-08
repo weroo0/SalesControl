@@ -97,7 +97,10 @@ async function main() {
 
     const administrador = await prisma.$transaction(async (tx) => {
       // Evita que dos ejecuciones simultáneas creen el administrador inicial.
-      await tx.$queryRaw`SELECT pg_advisory_xact_lock(739251846);`;
+      await tx.$queryRaw`
+        SELECT 1 AS locked
+        FROM (SELECT pg_advisory_xact_lock(739251846)) AS lock
+      `;
 
       const existentes = await tx.usuario.count({
         where: { rol: Role.ADMIN },
